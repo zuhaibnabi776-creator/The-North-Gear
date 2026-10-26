@@ -1,0 +1,6 @@
+{
+  "name": "North Gear by Leyaqat Bhat",
+  "description": "Premium Kashmir travel company curating authentic mountain adventures and genuine local experiences born in the heart of the valley.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
