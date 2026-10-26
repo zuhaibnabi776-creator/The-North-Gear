@@ -22,19 +22,20 @@ export const About: React.FC<AboutProps> = ({ onPlanTrip }) => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
               {/* Natural Valley Insight Badge */}
-              <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md rounded-xl p-4 shadow-lg border border-white/40 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[#A85D32]/10 text-[#A85D32] flex items-center justify-center shrink-0">
+              <div className="absolute bottom-3 sm:bottom-5 left-3 sm:left-5 right-3 sm:right-5 bg-white/95 backdrop-blur-md rounded-xl p-3 sm:p-4 shadow-lg border border-white/40 flex items-center gap-2.5 sm:gap-3.5">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#A85D32]/10 text-[#A85D32] flex items-center justify-center shrink-0">
                   <Mountain className="w-5 h-5" />
                 </div>
-                <div>
-                  <p className="text-xs font-semibold text-[#202A2D] uppercase tracking-wider">
+                <div className="min-w-0">
+                  <p className="text-[11px] sm:text-xs font-semibold text-[#202A2D] uppercase tracking-wider truncate">
                     Native Kashmiri Heritage
                   </p>
-                  <p className="text-xs text-[#727A80]">
+                  <p className="text-[11px] sm:text-xs text-[#727A80] line-clamp-2">
                     Founded by Leyaqat Bhat — born, rooted, and guiding in the heart of the valley.
                   </p>
                 </div>
               </div>
+
             </div>
           </div>
 

@@ -4,9 +4,17 @@ import { BRAND, getWhatsAppLink } from '../data/brand';
 
 interface NavbarProps {
   onOpenQuote: (destination?: string) => void;
+  activeView?: 'home' | 'rentals';
+  onNavigateRentals?: () => void;
+  onNavigateHome?: () => void;
 }
 
-export default function Navbar({ onOpenQuote }: NavbarProps) {
+export default function Navbar({
+  onOpenQuote,
+  activeView = 'home',
+  onNavigateRentals,
+  onNavigateHome
+}: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -20,15 +28,17 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
+    { name: 'Home', href: '#home', isHome: true },
     { name: 'Destinations', href: '#destinations' },
     { name: 'Itinerary', href: '#itinerary' },
     { name: 'Experiences', href: '#experiences' },
     { name: 'Tour Packages', href: '#packages' },
+    { name: 'Car Rentals', href: '#rentals', isRentals: true, badge: 'Fleet' },
     { name: 'About Us', href: '#about' },
     { name: 'Reviews', href: '#reviews' },
     { name: 'Contact', href: '#contact' }
   ];
+
 
   return (
     <header
@@ -38,16 +48,16 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           : 'bg-white border-b border-[#E5E7EB] py-3'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 md:gap-8">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 box-border">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 md:gap-8 w-full">
           {/* Zone 1: Exact Circular Logo + Brand Wordmark */}
           <a
             href="#home"
-            className="flex items-center gap-3 group whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 sm:gap-3 group min-w-0 max-w-[calc(100%-3.5rem)] sm:max-w-none"
             aria-label="North Gear by Leyaqat Bhat"
           >
             {/* The Authentic Circular North Gear Logo */}
-            <div className="relative w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-white shadow-sm border border-[#E5E7EB] shrink-0 p-0.5">
+            <div className="relative w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-white shadow-sm border border-[#E5E7EB] shrink-0 p-0.5">
               <img
                 src={BRAND.logoUrl}
                 alt="North Gear Logo by Leyaqat Bhat"
@@ -57,36 +67,69 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             </div>
 
             {/* Brand Typography */}
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-heading font-extrabold text-lg sm:text-xl text-[#173D35] tracking-tight leading-none">
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="font-heading font-extrabold text-base sm:text-lg md:text-xl text-[#173D35] tracking-tight leading-none truncate">
                   North Gear
                 </span>
               </div>
-              <span className="text-[11px] font-semibold text-[#A85D32] tracking-wider uppercase leading-tight mt-0.5">
+              <span className="text-[10px] sm:text-[11px] font-semibold text-[#A85D32] tracking-wider uppercase leading-tight mt-0.5 truncate">
                 by Leyaqat Bhat
               </span>
             </div>
           </a>
 
+
           {/* Zone 2: Navigation Links */}
           <nav
-            className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-[#202A2D]"
+            className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#202A2D]"
             aria-label="Primary Navigation"
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="hover:text-[#A85D32] transition-colors whitespace-nowrap shrink-0 relative py-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#A85D32] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isLinkActive =
+                (link.isRentals && activeView === 'rentals') ||
+                (link.isHome && activeView === 'home');
+
+              const handleClick = (e: React.MouseEvent) => {
+                if (link.isRentals && onNavigateRentals) {
+                  e.preventDefault();
+                  onNavigateRentals();
+                } else if (!link.isRentals && activeView === 'rentals' && onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome();
+                  if (link.href.startsWith('#')) {
+                    setTimeout(() => {
+                      const el = document.querySelector(link.href);
+                      el?.scrollIntoView({ behavior: 'smooth' });
+                    }, 50);
+                  }
+                }
+              };
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={handleClick}
+                  className={`transition-colors whitespace-nowrap shrink-0 relative py-1 flex items-center gap-1.5 ${
+                    isLinkActive
+                      ? 'text-[#A85D32] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#A85D32]'
+                      : 'hover:text-[#A85D32] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#A85D32] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  {link.badge && (
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#A85D32] text-white">
+                      {link.badge}
+                    </span>
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Zone 3: CTA & Mobile Hamburger */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
             <button
               onClick={() => onOpenQuote()}
               className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm whitespace-nowrap shrink-0 bg-[#A85D32] hover:bg-[#8C4922] text-white hover:shadow-md cursor-pointer"
@@ -98,7 +141,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             {/* Mobile hamburger toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-[#202A2D] hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#A85D32]"
+              className="lg:hidden p-2 rounded-lg text-[#202A2D] hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#A85D32] shrink-0"
               aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -110,18 +153,44 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
       {/* Mobile Slide-down Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-xl px-5 py-6 animate-fadeIn">
+        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-xl px-4 sm:px-5 py-5 sm:py-6 animate-fadeIn w-full max-w-full box-border">
+
           <div className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-[#202A2D] hover:text-[#A85D32] font-medium py-2.5 text-base border-b border-gray-100"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const handleClick = (e: React.MouseEvent) => {
+                setMobileMenuOpen(false);
+                if (link.isRentals && onNavigateRentals) {
+                  e.preventDefault();
+                  onNavigateRentals();
+                } else if (!link.isRentals && activeView === 'rentals' && onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome();
+                  if (link.href.startsWith('#')) {
+                    setTimeout(() => {
+                      const el = document.querySelector(link.href);
+                      el?.scrollIntoView({ behavior: 'smooth' });
+                    }, 50);
+                  }
+                }
+              };
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={handleClick}
+                  className="text-[#202A2D] hover:text-[#A85D32] font-medium py-2.5 text-base border-b border-gray-100 flex items-center justify-between"
+                >
+                  <span>{link.name}</span>
+                  {link.badge && (
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#A85D32] text-white">
+                      {link.badge}
+                    </span>
+                  )}
+                </a>
+              );
+            })}
+
 
             <div className="pt-4 flex flex-col gap-3">
               <button

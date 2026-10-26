@@ -54,3 +54,42 @@ export interface TravelInquiry {
   createdAt: string;
   status: 'new' | 'contacted' | 'confirmed';
 }
+
+export type VehicleCategory = 'hatchbacks' | 'compact-suv' | 'midsize-suv' | 'large-suv';
+
+export interface RentalVehicle {
+  id: string;
+  name: string;
+  category: VehicleCategory;
+  categoryLabel: string;
+  seats: number;
+  luggage: string;
+  fuelType: string;
+  transmission: string;
+  ac: boolean;
+  terrainRating: string;
+  image: string;
+  tagline: string;
+  idealFor: string;
+  features: string[];
+  recommendedRoutes: string[];
+  groundClearance?: string;
+}
+
+export interface VehicleInquiry {
+  id: string;
+  vehicleId: string;
+  vehicleName: string;
+  fullName: string;
+  phone: string;
+  email?: string;
+  serviceType: 'sightseeing' | 'airport' | 'outstation';
+  pickupDate: string;
+  dropDate?: string;
+  pickupLocation: string;
+  destinations: string;
+  driverOption: 'with-chauffeur' | 'self-drive';
+  specialRequests?: string;
+  createdAt: string;
+  status: 'new' | 'contacted' | 'confirmed';
+}

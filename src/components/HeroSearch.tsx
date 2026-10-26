@@ -69,17 +69,17 @@ export default function HeroSearch({ onSearch }: HeroSearchProps) {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto">
+    <div className="w-full max-w-5xl mx-auto px-0 box-border">
       <form
         onSubmit={handleSearchSubmit}
-        className="bg-white rounded-2xl p-3 sm:p-4 shadow-2xl border border-[#E5E7EB] grid grid-cols-1 md:grid-cols-12 gap-3 items-center"
+        className="bg-white rounded-2xl p-2.5 sm:p-4 shadow-2xl border border-[#E5E7EB] grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-center w-full max-w-full box-border"
       >
         {/* Field 1: Destination */}
-        <div className="md:col-span-4 p-3 rounded-xl hover:bg-[#F8F7F3] transition-colors relative border border-transparent hover:border-gray-200">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#727A80] mb-1 flex items-center justify-between">
+        <div className="md:col-span-4 p-2.5 sm:p-3 rounded-xl hover:bg-[#F8F7F3] transition-colors relative border border-gray-100 md:border-transparent hover:border-gray-200">
+          <label className="w-full text-[11px] font-bold uppercase tracking-wider text-[#727A80] mb-1 flex items-center justify-between flex-wrap gap-1">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#A85D32]" />
-              Destination
+              <MapPin className="w-3.5 h-3.5 text-[#A85D32] shrink-0" />
+              <span>Destination</span>
             </span>
             {weather && (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#173D35] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
@@ -91,7 +91,7 @@ export default function HeroSearch({ onSearch }: HeroSearchProps) {
           <select
             value={selectedDest}
             onChange={(e) => setSelectedDest(e.target.value)}
-            className="w-full bg-transparent font-semibold text-sm sm:text-base text-[#202A2D] focus:outline-none cursor-pointer"
+            className="w-full max-w-full bg-transparent font-semibold text-sm sm:text-base text-[#202A2D] focus:outline-none cursor-pointer truncate"
           >
             <option value="Srinagar">Srinagar (Dal Lake & Heritage)</option>
             <option value="Gulmarg">Gulmarg (Meadows & Snow)</option>
@@ -103,9 +103,9 @@ export default function HeroSearch({ onSearch }: HeroSearchProps) {
         </div>
 
         {/* Field 2: Travel Date */}
-        <div className="md:col-span-3 p-3 rounded-xl hover:bg-[#F8F7F3] transition-colors border border-transparent hover:border-gray-200">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#727A80] mb-1 flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#173D35]" />
+        <div className="md:col-span-3 p-2.5 sm:p-3 rounded-xl hover:bg-[#F8F7F3] transition-colors border border-gray-100 md:border-transparent hover:border-gray-200">
+          <label className="w-full text-[11px] font-bold uppercase tracking-wider text-[#727A80] mb-1 flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-[#173D35] shrink-0" />
             <span>Travel Date</span>
           </label>
           <input
@@ -113,31 +113,32 @@ export default function HeroSearch({ onSearch }: HeroSearchProps) {
             min={todayStr}
             value={travelDate}
             onChange={(e) => setTravelDate(e.target.value)}
-            className="w-full bg-transparent font-semibold text-sm sm:text-base text-[#202A2D] focus:outline-none cursor-pointer"
+            className="w-full max-w-full bg-transparent font-semibold text-sm sm:text-base text-[#202A2D] focus:outline-none cursor-pointer box-border"
           />
         </div>
 
         {/* Field 3: Travelers & Guests */}
-        <div className="md:col-span-3 p-3 rounded-xl hover:bg-[#F8F7F3] transition-colors relative border border-transparent hover:border-gray-200">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#727A80] mb-1 flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#A85D32]" />
+        <div className="md:col-span-3 p-2.5 sm:p-3 rounded-xl hover:bg-[#F8F7F3] transition-colors relative border border-gray-100 md:border-transparent hover:border-gray-200">
+          <label className="w-full text-[11px] font-bold uppercase tracking-wider text-[#727A80] mb-1 flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-[#A85D32] shrink-0" />
             <span>Travelers</span>
           </label>
           <button
             type="button"
             onClick={() => setShowTravelersDropdown(!showTravelersDropdown)}
-            className="w-full flex items-center justify-between text-left font-semibold text-sm sm:text-base text-[#202A2D] focus:outline-none"
+            className="w-full max-w-full flex items-center justify-between text-left font-semibold text-sm sm:text-base text-[#202A2D] focus:outline-none"
           >
-            <span>
+            <span className="truncate pr-2">
               {adults} {adults === 1 ? 'Adult' : 'Adults'}
               {children > 0 ? `, ${children} ${children === 1 ? 'Child' : 'Children'}` : ''}
             </span>
-            <ChevronDown className="w-4 h-4 text-[#727A80]" />
+            <ChevronDown className="w-4 h-4 text-[#727A80] shrink-0" />
           </button>
 
           {/* Popover */}
           {showTravelersDropdown && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-[#E5E7EB] p-4 z-30 animate-fadeIn">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-[#E5E7EB] p-3 sm:p-4 z-30 animate-fadeIn w-full max-w-full box-border">
+
               <div className="flex items-center justify-between py-2 border-b border-gray-100">
                 <div>
                   <span className="text-xs font-bold text-[#202A2D] block">Adults</span>

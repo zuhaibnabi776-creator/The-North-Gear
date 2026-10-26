@@ -5,12 +5,14 @@ interface FooterProps {
   onOpenQuote: (destination?: string) => void;
   onSelectDestinationGuide?: (destinationName: string) => void;
   onSelectExperienceCategory?: (categoryTitle: string) => void;
+  onNavigateRentals?: () => void;
 }
 
 export default function Footer({
   onOpenQuote,
   onSelectDestinationGuide,
-  onSelectExperienceCategory
+  onSelectExperienceCategory,
+  onNavigateRentals
 }: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -83,19 +85,21 @@ export default function Footer({
     { name: 'Trip Timeline', href: '#itinerary' },
     { name: 'Experiences', href: '#experiences' },
     { name: 'Tour Packages', href: '#packages' },
+    { name: 'Car Rentals (23 Fleet Vehicles)', href: '#rentals', isRentals: true },
     { name: 'About North Gear', href: '#about' },
     { name: 'Traveler Reviews', href: '#reviews' },
     { name: 'Plan Your Trip', href: '#plan-trip' }
   ];
 
+
   return (
-    <footer className="bg-[#173D35] text-white pt-20 pb-28 md:pb-16 border-t border-emerald-950/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#173D35] text-white pt-16 sm:pt-20 pb-32 md:pb-16 border-t border-emerald-950/40 relative w-full max-w-full box-border">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 box-border">
         {/* Brand Bar / Top Statement */}
-        <div className="pb-12 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
+        <div className="pb-10 sm:pb-12 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             {/* Authentic Circular North Gear Logo */}
-            <div className="w-16 h-16 rounded-full overflow-hidden bg-white shadow-md border-2 border-[#C8A96B] shrink-0 p-0.5">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full overflow-hidden bg-white shadow-md border-2 border-[#C8A96B] shrink-0 p-0.5">
               <img
                 src={BRAND.logoUrl}
                 alt="North Gear by Leyaqat Bhat Logo"
@@ -103,20 +107,21 @@ export default function Footer({
                 loading="lazy"
               />
             </div>
-            <div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-heading font-extrabold text-2xl text-white tracking-tight">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
+                <span className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight">
                   North Gear
                 </span>
-                <span className="text-xs font-semibold text-[#C8A96B] uppercase tracking-wider">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#C8A96B] uppercase tracking-wider">
                   by Leyaqat Bhat
                 </span>
               </div>
-              <p className="text-xs text-[#C8A96B] font-medium tracking-wide mt-0.5">
+              <p className="text-[11px] sm:text-xs text-[#C8A96B] font-medium tracking-wide mt-0.5 break-words">
                 {BRAND.legacyTagline} · {BRAND.tagline}
               </p>
             </div>
           </div>
+
 
           <div className="flex flex-wrap items-center gap-3">
             <a
@@ -276,13 +281,23 @@ export default function Footer({
                     <a
                       key={link.name}
                       href={link.href}
-                      className="hover:text-white transition-colors"
+                      onClick={(e) => {
+                        if (link.isRentals && onNavigateRentals) {
+                          e.preventDefault();
+                          onNavigateRentals();
+                        }
+                      }}
+                      className={`hover:text-white transition-colors ${
+                        link.isRentals ? 'text-[#C8A96B] font-semibold flex items-center gap-1 col-span-2' : ''
+                      }`}
                     >
-                      {link.name}
+                      {link.isRentals && <span>🚗</span>}
+                      <span>{link.name}</span>
                     </a>
                   ))}
                 </div>
               </nav>
+
             </div>
 
             <div className="pt-3 border-t border-white/10 space-y-3">

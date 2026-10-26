@@ -53,15 +53,18 @@ export const FloatingContact: React.FC<FloatingContactProps> = ({ onOpenQuote })
       </aside>
 
       {/* Mobile Bottom Contact Bar (strictly for screens < md) */}
-      <nav aria-label="Mobile quick actions" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E7EB] px-4 py-2.5 shadow-2xl">
-        <div className="grid grid-cols-3 gap-2.5 max-w-md mx-auto items-center">
+      <nav
+        aria-label="Mobile quick actions"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E7EB] px-2.5 sm:px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-2xl w-full max-w-full box-border"
+      >
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 max-w-md mx-auto items-center w-full">
           {/* Call button */}
           <a
             href={`tel:${BRAND.contacts.phones[0].raw}`}
-            className="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-[#202A2D] active:bg-gray-100 transition-colors"
+            className="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#202A2D] active:bg-gray-100 transition-colors min-h-[44px] min-w-0"
           >
-            <Phone className="w-4 h-4 text-[#173D35] mb-0.5" />
-            <span className="text-[11px] font-semibold">Call</span>
+            <Phone className="w-4 h-4 text-[#173D35] mb-0.5 shrink-0" />
+            <span className="text-[10px] sm:text-[11px] font-semibold truncate w-full text-center">Call</span>
           </a>
 
           {/* WhatsApp button */}
@@ -72,22 +75,23 @@ export const FloatingContact: React.FC<FloatingContactProps> = ({ onOpenQuote })
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-emerald-700 active:bg-emerald-50 transition-colors"
+            className="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-emerald-700 active:bg-emerald-50 transition-colors min-h-[44px] min-w-0"
           >
-            <MessageCircle className="w-4 h-4 text-[#25D366] mb-0.5" />
-            <span className="text-[11px] font-semibold">WhatsApp</span>
+            <MessageCircle className="w-4 h-4 text-[#25D366] mb-0.5 shrink-0" />
+            <span className="text-[10px] sm:text-[11px] font-semibold truncate w-full text-center">WhatsApp</span>
           </a>
 
           {/* Get a Quote button */}
           <button
             onClick={onOpenQuote}
-            className="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-[#A85D32] text-white active:bg-[#8C4922] transition-colors shadow-sm cursor-pointer"
+            className="flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl bg-[#A85D32] text-white active:bg-[#8C4922] transition-colors shadow-sm cursor-pointer min-h-[44px] min-w-0"
           >
-            <Sparkles className="w-4 h-4 mb-0.5" />
-            <span className="text-[11px] font-bold">Get a Quote</span>
+            <Sparkles className="w-4 h-4 mb-0.5 shrink-0" />
+            <span className="text-[10px] sm:text-[11px] font-bold truncate w-full text-center">Get a Quote</span>
           </button>
         </div>
       </nav>
+
     </>
   );
 };

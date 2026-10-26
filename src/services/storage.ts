@@ -1,8 +1,9 @@
-import { CustomerReview, TravelInquiry, ReviewStatus } from '../types';
+import { CustomerReview, TravelInquiry, ReviewStatus, VehicleInquiry } from '../types';
 
 const STORAGE_KEYS = {
   REVIEWS: 'north_gear_reviews_v1',
-  INQUIRIES: 'north_gear_inquiries_v1'
+  INQUIRIES: 'north_gear_inquiries_v1',
+  VEHICLE_INQUIRIES: 'north_gear_vehicle_inquiries_v1'
 };
 
 export const StorageService = {
@@ -74,5 +75,26 @@ export const StorageService = {
     } catch (e) {
       console.warn('Failed to persist inquiry', e);
     }
+  },
+
+  getVehicleInquiries(): VehicleInquiry[] {
+    try {
+      const data = localStorage.getItem(STORAGE_KEYS.VEHICLE_INQUIRIES);
+      if (!data) return [];
+      return JSON.parse(data) as VehicleInquiry[];
+    } catch {
+      return [];
+    }
+  },
+
+  saveVehicleInquiry(inquiry: VehicleInquiry): void {
+    const inquiries = this.getVehicleInquiries();
+    inquiries.unshift(inquiry);
+    try {
+      localStorage.setItem(STORAGE_KEYS.VEHICLE_INQUIRIES, JSON.stringify(inquiries));
+    } catch (e) {
+      console.warn('Failed to persist vehicle inquiry', e);
+    }
   }
 };
+

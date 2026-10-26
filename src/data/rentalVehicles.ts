@@ -1,0 +1,497 @@
+import { RentalVehicle, VehicleCategory } from '../types';
+
+export interface VehicleCategoryMeta {
+  id: VehicleCategory;
+  name: string;
+  tagline: string;
+  count: number;
+}
+
+export const VEHICLE_CATEGORIES: VehicleCategoryMeta[] = [
+  {
+    id: 'hatchbacks',
+    name: 'Hatchbacks & Sedans',
+    tagline: 'Budget-friendly city rides.',
+    count: 9
+  },
+  {
+    id: 'compact-suv',
+    name: 'Compact SUVs',
+    tagline: 'Easy for hills, town, and luggage.',
+    count: 5
+  },
+  {
+    id: 'midsize-suv',
+    name: 'Mid-Size SUVs',
+    tagline: 'Roomier rides for Kashmir routes.',
+    count: 5
+  },
+  {
+    id: 'large-suv',
+    name: 'Large SUVs / Family Travel',
+    tagline: 'Spacious options for families and groups.',
+    count: 4
+  }
+];
+
+export const RENTAL_SERVICES = [
+  {
+    id: 'sightseeing',
+    title: 'Local Sightseeing',
+    description:
+      'Explore Srinagar city, Dal Lake, Shankaracharya Temple, Mughal Gardens, and heritage Old City with flexible hourly packages.',
+    icon: 'MapPin',
+    badge: 'Popular for Srinagar',
+    features: ['Flexible 8h / 80km packages', 'Srinagar city & Dal Lake circuits', 'Courteous local chauffeur']
+  },
+  {
+    id: 'airport',
+    title: 'Airport Transfers',
+    description:
+      'Punctual pickup and drop at Sheikh ul-Alam International Airport Srinagar (SXR) with meet & greet and luggage assistance.',
+    icon: 'Plane',
+    badge: 'On-Time Guarantee',
+    features: ['Flight tracking & meet-and-greet', 'Zero surge pricing', 'Comfortable luggage handling']
+  },
+  {
+    id: 'outstation',
+    title: 'Outstation Trips',
+    description:
+      'Multi-day journeys across Gulmarg, Pahalgam, Sonamarg, Doodhpathri, Gurez Valley, and Sinthan Top with mountain-tested cars.',
+    icon: 'Compass',
+    badge: 'Valley & Snow Circuits',
+    features: ['All mountain route permits', 'Snow-chain equipped in winter', 'Experienced high-altitude drivers']
+  }
+];
+
+export const RENTAL_VEHICLES: RentalVehicle[] = [
+  // -------------------------------------------------------------
+  // Category 1: Hatchbacks & Sedans (9 Vehicles)
+  // -------------------------------------------------------------
+  {
+    id: 'swift',
+    name: 'Maruti Suzuki Swift',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '2 Small Bags',
+    fuelType: 'Petrol / CNG',
+    transmission: 'Manual',
+    ac: true,
+    terrainRating: 'City & Valley Highways',
+    groundClearance: '163 mm',
+    image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Agile, fuel-efficient city runner for couples & solo travelers',
+    idealFor: 'Srinagar city touring, Dal Lake boulevard, and local cafe trails',
+    features: ['Chilled AC & Heating', 'Bluetooth Audio System', 'Dual Airbags', 'Sanitized Cabins'],
+    recommendedRoutes: ['Srinagar Local Sightseeing', 'Mughal Gardens Loop', 'Dal Lake Boulevard Drive']
+  },
+  {
+    id: 'wagonr',
+    name: 'Maruti Suzuki WagonR',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '2 Medium Bags',
+    fuelType: 'Petrol / CNG',
+    transmission: 'Manual',
+    ac: true,
+    terrainRating: 'City & Easy Highways',
+    groundClearance: '165 mm',
+    image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Tall-boy cabin with generous headroom and effortless boarding',
+    idealFor: 'Senior travelers wanting easy entry/exit for Srinagar visits',
+    features: ['Tall Seating & Easy Ingress', 'Great Fuel Mileage', 'Foldable Rear Seats', 'USB Charging Port'],
+    recommendedRoutes: ['Srinagar City Tour', 'Hazratbal Shrine Circuit', 'Old Town Heritage Walks']
+  },
+  {
+    id: 'baleno',
+    name: 'Maruti Suzuki Baleno',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '2 Medium + 1 Small',
+    fuelType: 'Petrol',
+    transmission: 'Manual / Auto',
+    ac: true,
+    terrainRating: 'City & Paved Hills',
+    groundClearance: '170 mm',
+    image: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Premium hatchback offering refined suspension and wide rear bench',
+    idealFor: 'Couples and small families exploring Srinagar and Gulmarg road',
+    features: ['Touchscreen Infotainment', 'Apple CarPlay & Android Auto', 'Spacious Legroom', 'Automatic Climate Control'],
+    recommendedRoutes: ['Srinagar to Gulmarg Day Trip', 'Pari Mahal & Botanical Garden', 'Airport Express']
+  },
+  {
+    id: 'grand-i10-nios',
+    name: 'Hyundai Grand i10 Nios',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '2 Medium Bags',
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    ac: true,
+    terrainRating: 'City & Smooth Highways',
+    groundClearance: '165 mm',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Contemporary European styling with whisper-quiet cabin insulation',
+    idealFor: 'Sightseeing Srinagar and scenic drives along River Jhelum',
+    features: ['Rear AC Vents', 'Wireless Phone Charger', 'Rear Parking Sensors', 'Silent Cabin'],
+    recommendedRoutes: ['Srinagar Heritage Quarter', 'Dalgate to Shalimar Drive', 'Gulmarg Highway']
+  },
+  {
+    id: 'i20',
+    name: 'Hyundai i20',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '2 Large Bags',
+    fuelType: 'Petrol / Turbo',
+    transmission: 'Manual / Auto',
+    ac: true,
+    terrainRating: 'Highways & Hill Climbs',
+    groundClearance: '170 mm',
+    image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Dynamic styling with Bose premium audio and smooth cruising',
+    idealFor: 'Travelers who appreciate tech, audio clarity, and highway poise',
+    features: ['Bose Premium Audio', 'Sunroof Option', 'Tyre Pressure Monitor', 'Air Purifier'],
+    recommendedRoutes: ['Srinagar to Pahalgam Expressway', 'Doodhpathri Pines Run', 'Gulmarg Tangmarg Ascent']
+  },
+  {
+    id: 'amaze',
+    name: 'Honda Amaze',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '3 Large Bags (420L Boot)',
+    fuelType: 'Petrol',
+    transmission: 'Manual / CVT',
+    ac: true,
+    terrainRating: 'Smooth Highways & Gentle Hills',
+    groundClearance: '170 mm',
+    image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Remarkable 420-litre boot space with plush Honda comfort seats',
+    idealFor: 'Small families with multiple suitcases arriving at Srinagar Airport',
+    features: ['Extra Large 420L Boot', 'Smooth CVT Automatic Available', 'Rear Armrest with Cupholders', 'Eco Assist'],
+    recommendedRoutes: ['Srinagar Airport to Gulmarg / Pahalgam', 'Manasbal Lake & Kheer Bhawani', 'Local Srinagar Tour']
+  },
+  {
+    id: 'aura',
+    name: 'Hyundai Aura',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '3 Medium Bags (402L Boot)',
+    fuelType: 'Petrol / CNG',
+    transmission: 'Manual',
+    ac: true,
+    terrainRating: 'City & Interstate Roads',
+    groundClearance: '165 mm',
+    image: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Modern subcompact sedan with cruise control and fast USB-C ports',
+    idealFor: 'Airport shuttles and couple itineraries across Kashmir valleys',
+    features: ['Cruise Control', 'Fast USB-C Charging', 'Emergency Stop Signal', 'Cooled Glovebox'],
+    recommendedRoutes: ['Srinagar to Anantnag / Mattan', 'Dal Lake Outer Ring Road', 'Pahalgam Valley Highway']
+  },
+  {
+    id: 'city',
+    name: 'Honda City',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '3 Large + 2 Small Bags (506L)',
+    fuelType: 'Petrol',
+    transmission: 'Manual / CVT Auto',
+    ac: true,
+    terrainRating: 'National Highways & Valley Roads',
+    groundClearance: '165 mm',
+    image: 'https://images.unsplash.com/photo-1590362891988-f77804702088?auto=format&fit=crop&w=900&q=80',
+    tagline: 'The gold standard of executive sedan comfort and plush rear sofa',
+    idealFor: 'Luxury seekers, business travelers, and couples desiring top-tier ride quality',
+    features: ['Plush Leather Seats', 'Sunroof', 'LaneWatch Camera', '506L Cavernous Boot'],
+    recommendedRoutes: ['Srinagar Luxury Circuit', 'Pahalgam Golf Club Tour', 'Gulmarg Resort Chauffeured Transfers']
+  },
+  {
+    id: 'verna',
+    name: 'Hyundai Verna',
+    category: 'hatchbacks',
+    categoryLabel: 'Hatchbacks',
+    seats: 4,
+    luggage: '3 Large Bags (528L Boot)',
+    fuelType: 'Petrol / Turbo',
+    transmission: 'Manual / DCT Auto',
+    ac: true,
+    terrainRating: 'Expressways & Mountain Roads',
+    groundClearance: '170 mm',
+    image: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Futuristic fastback sedan with ventilated seats and heated cabin tech',
+    idealFor: 'Comfortable valley cruising with heated/ventilated seating for changing seasons',
+    features: ['Front Ventilated & Heated Seats', 'Bose 8-Speaker Audio', '64-Color Ambient Lights', 'Smart Trunk'],
+    recommendedRoutes: ['Srinagar to Sonamarg Meadows', 'Pahalgam Aru Valley Route', 'Srinagar Night Boulevard']
+  },
+
+  // -------------------------------------------------------------
+  // Category 2: Compact SUVs (5 Vehicles)
+  // -------------------------------------------------------------
+  {
+    id: 'brezza',
+    name: 'Maruti Suzuki Brezza',
+    category: 'compact-suv',
+    categoryLabel: 'Compact SUVs',
+    seats: 5,
+    luggage: '3 Medium Bags',
+    fuelType: 'Petrol',
+    transmission: 'Manual / Auto',
+    ac: true,
+    terrainRating: 'Hill Roads & Moderate Rough Trails',
+    groundClearance: '198 mm',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80',
+    tagline: '198mm commanding ground clearance with proven Suzuki reliability',
+    idealFor: 'Hill climbing to Gulmarg, Tangmarg, and meadow passes without scraping',
+    features: ['198mm Ground Clearance', '360-Degree Camera', 'Heads-up Display', 'Roof Rails for Carriers'],
+    recommendedRoutes: ['Gulmarg Mountain Pass', 'Doodhpathri Meadows', 'Yusmarg Forest Trail']
+  },
+  {
+    id: 'venue',
+    name: 'Hyundai Venue',
+    category: 'compact-suv',
+    categoryLabel: 'Compact SUVs',
+    seats: 5,
+    luggage: '3 Medium Bags',
+    fuelType: 'Petrol / Diesel',
+    transmission: 'Manual / DCT',
+    ac: true,
+    terrainRating: 'Town, Winding Passes & High Roads',
+    groundClearance: '195 mm',
+    image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Compact footprint makes navigating narrow old Srinagar lanes a breeze',
+    idealFor: 'Couples and small groups seeking SUV stance with effortless maneuverability',
+    features: ['Voice-enabled Sunroof', 'Drive Modes (Eco/Normal/Sport)', '2-Step Reclining Rear Seats', 'Puddle Lamps'],
+    recommendedRoutes: ['Srinagar Old City & Shrines', 'Aharbal Waterfall Drive', 'Sonamarg Zojila Gateway']
+  },
+  {
+    id: 'sonet',
+    name: 'Kia Sonet',
+    category: 'compact-suv',
+    categoryLabel: 'Compact SUVs',
+    seats: 5,
+    luggage: '3 Bags (392L)',
+    fuelType: 'Diesel / Petrol',
+    transmission: 'Manual / Auto',
+    ac: true,
+    terrainRating: 'Steep Gradients & Valley Roads',
+    groundClearance: '205 mm',
+    image: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=900&q=80',
+    tagline: 'High torque diesel motor perfect for steep Kashmir hairpin bends',
+    idealFor: 'Travelers heading up to Sonamarg, Gulmarg, and mountain trails',
+    features: ['205mm High Clearance', 'Front Ventilated Seats', 'Bose Sound System', 'Traction Control Modes'],
+    recommendedRoutes: ['Gulmarg Tangmarg Ascent', 'Pahalgam Betaab Valley', 'Sinthan Top High Pass']
+  },
+  {
+    id: 'nexon',
+    name: 'Tata Nexon',
+    category: 'compact-suv',
+    categoryLabel: 'Compact SUVs',
+    seats: 5,
+    luggage: '3 Large Bags',
+    fuelType: 'Diesel / Petrol',
+    transmission: 'Manual / AMT',
+    ac: true,
+    terrainRating: 'Rugged Mountain Passes & Winter Roads',
+    groundClearance: '208 mm',
+    image: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80',
+    tagline: '5-Star GNCAP safety rated heavy-duty build for unpredictable weather',
+    idealFor: 'Safety-conscious travelers wanting robust build quality in the hills',
+    features: ['5-Star Safety Rating', '208mm Ground Clearance', 'All-Terrain Traction', 'Air Purifier with AQI'],
+    recommendedRoutes: ['Kupwara Lolab Valley', 'Aharbal Waterfall Route', 'Doodhpathri & Doodh Ganga']
+  },
+  {
+    id: 'xuv300',
+    name: 'Mahindra XUV300',
+    category: 'compact-suv',
+    categoryLabel: 'Compact SUVs',
+    seats: 5,
+    luggage: '2 Large + 1 Small',
+    fuelType: 'Diesel / Turbo Petrol',
+    transmission: 'Manual',
+    ac: true,
+    terrainRating: 'Hills, Steep Climbs & Wet Conditions',
+    groundClearance: '180 mm',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Class-leading torque pulls effortlessly through snow and mountain passes',
+    idealFor: 'Adventurers tackling high altitude passes and rugged pine valley roads',
+    features: ['All 4 Disc Brakes', 'Front Parking Sensors', 'Dual-Zone Climate Control', 'High Torque Engine'],
+    recommendedRoutes: ['Sonamarg Zero Point Road', 'Gurez Valley Razorback Passes', 'Yusmarg Meadow Offshoots']
+  },
+
+  // -------------------------------------------------------------
+  // Category 3: Mid-Size SUVs (5 Vehicles)
+  // -------------------------------------------------------------
+  {
+    id: 'creta',
+    name: 'Hyundai Creta',
+    category: 'midsize-suv',
+    categoryLabel: 'Mid-Size SUVs',
+    seats: 5,
+    luggage: '4 Large Bags (433L)',
+    fuelType: 'Diesel / Petrol',
+    transmission: 'Manual / Automatic',
+    ac: true,
+    terrainRating: 'All Kashmir Highways & Mountain Routes',
+    groundClearance: '190 mm',
+    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+    tagline: "India's favorite mid-size SUV with panoramic glass roof and refined ride",
+    idealFor: 'Small families wanting spacious 5-seater luxury with mountain competence',
+    features: ['Panoramic Sunroof', 'Ventilated Front Seats', 'Rear Window Sunshades', 'Drive & Traction Modes'],
+    recommendedRoutes: ['Full Kashmir 6-Day Circuit', 'Srinagar - Gulmarg - Pahalgam - Sonamarg', 'Gurez Valley Odyssey']
+  },
+  {
+    id: 'seltos',
+    name: 'Kia Seltos',
+    category: 'midsize-suv',
+    categoryLabel: 'Mid-Size SUVs',
+    seats: 5,
+    luggage: '4 Large Bags (433L)',
+    fuelType: 'Diesel / Petrol',
+    transmission: 'Manual / Automatic',
+    ac: true,
+    terrainRating: 'All Kashmir Highways & High Mountain Passes',
+    groundClearance: '190 mm',
+    image: 'https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Head-turning styling paired with responsive handling on mountain hairpins',
+    idealFor: 'Style-forward travelers who want high comfort and modern driving dynamics',
+    features: ['Dual 10.25-inch Screens', 'Bose Audio', '360 View Monitor', 'Smart Pure Air Purifier'],
+    recommendedRoutes: ['Pahalgam to Betaab Valley & Aru', 'Gulmarg Gondola Gateway', 'Doodhpathri Valley']
+  },
+  {
+    id: 'scorpio-n',
+    name: 'Mahindra Scorpio N',
+    category: 'midsize-suv',
+    categoryLabel: 'Mid-Size SUVs',
+    seats: 7,
+    luggage: '3 Medium Bags (Expandable)',
+    fuelType: 'Diesel',
+    transmission: 'Manual / 4X4 Option',
+    ac: true,
+    terrainRating: 'Unpaved Trails, Snow, & High Passes',
+    groundClearance: '187 mm',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80',
+    tagline: 'The Big Daddy of SUVs with solid ladder-frame body and 4Xplor capabilities',
+    idealFor: 'Adventure groups tackling offbeat Kashmir terrain like Gurez and Razdan Pass',
+    features: ['Heavy Duty Ladder Frame', '4Xplor Terrain Management', 'Sony 12-Speaker 3D Audio', 'High Seating Command'],
+    recommendedRoutes: ['Gurez Valley & Razdan Pass', 'Kupwara Bangus Valley', 'Sonamarg to Nilagrad River']
+  },
+  {
+    id: 'xuv700',
+    name: 'Mahindra XUV700',
+    category: 'midsize-suv',
+    categoryLabel: 'Mid-Size SUVs',
+    seats: 7,
+    luggage: '4 Bags (Flexible Seats)',
+    fuelType: 'Diesel / Turbo Petrol',
+    transmission: 'Manual / Automatic',
+    ac: true,
+    terrainRating: 'All Terrain, Snow & Long Mountain Journeys',
+    groundClearance: '200 mm',
+    image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Flagship luxury SUV with ultra-plush cabin, panoramic skyroof & ADAS tech',
+    idealFor: 'Premium travelers who want supreme power, whisper quietness, and luxury seats',
+    features: ['Panoramic Skyroof', 'Sony 3D Immersive Sound', 'Flush Door Handles', 'Dual HD Superscreen'],
+    recommendedRoutes: ['Grand Kashmir 7-Day Royal Tour', 'Srinagar to Gulmarg & Pahalgam', 'Offbeat Doodhpathri & Yusmarg']
+  },
+  {
+    id: 'hyryder',
+    name: 'Toyota Urban Cruiser Hyryder',
+    category: 'midsize-suv',
+    categoryLabel: 'Mid-Size SUVs',
+    seats: 5,
+    luggage: '3 Large Bags',
+    fuelType: 'Hybrid / Petrol',
+    transmission: 'Automatic (e-CVT) / Manual',
+    ac: true,
+    terrainRating: 'Valley Highways, Hills & Scenic Trails',
+    groundClearance: '210 mm',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
+    tagline: '210mm ground clearance with Toyota hybrid silence and incredible efficiency',
+    idealFor: 'Eco-conscious travelers seeking silent electric glide through pine valleys',
+    features: ['210mm Ground Clearance', 'Silent EV Mode for Nature Parks', 'Panoramic Sunroof', 'Heads-Up Display'],
+    recommendedRoutes: ['Dachigam National Park Buffer', 'Pahalgam Lidder River Drive', 'Gulmarg Scenic Highway']
+  },
+
+  // -------------------------------------------------------------
+  // Category 4: Large SUVs / Family Travel (4 Vehicles)
+  // -------------------------------------------------------------
+  {
+    id: 'innova-crysta',
+    name: 'Toyota Innova Crysta',
+    category: 'large-suv',
+    categoryLabel: 'Large SUVs',
+    seats: 7,
+    luggage: '5-6 Large Bags with Roof Carrier',
+    fuelType: 'Diesel (2.4L GD)',
+    transmission: 'Manual',
+    ac: true,
+    terrainRating: 'The Undisputed King of Mountain Travel',
+    groundClearance: '178 mm',
+    image: 'https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=900&q=80',
+    tagline: 'The premier choice for Kashmir mountain touring: supreme comfort, captain seats & bulletproof reliability',
+    idealFor: 'Families, multi-generational groups, and luxury travelers who demand zero fatigue on mountain roads',
+    features: ['Rear Captain Chairs Available', 'Individual AC Vents for All 3 Rows', 'Roof Luggage Carrier Option', 'Pillow-Soft Ride Quality'],
+    recommendedRoutes: ['All Kashmir Circuits (Srinagar, Gulmarg, Pahalgam, Sonamarg, Doodhpathri, Gurez Valley)']
+  },
+  {
+    id: 'innova-hycross',
+    name: 'Toyota Innova Hycross',
+    category: 'large-suv',
+    categoryLabel: 'Large SUVs',
+    seats: 7,
+    luggage: '5 Large Bags',
+    fuelType: 'Strong Hybrid Petrol',
+    transmission: 'Automatic (e-Drive)',
+    ac: true,
+    terrainRating: 'Luxury Highway & Mountain Comfort',
+    groundClearance: '185 mm',
+    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Next-generation luxury MPV with ottoman reclining lounge chairs and dual-pane panoramic roof',
+    idealFor: 'VIP guests, honeymoon couples desiring royal space, and executive family vacations',
+    features: ['Powered Ottoman Lounge Seats', 'Dual-Zone Front & Rear Climate', 'Panoramic Sunroof with Mood Lighting', 'Whisper-Quiet Hybrid Drive'],
+    recommendedRoutes: ['VIP Srinagar Airport Transfers', 'Pahalgam Luxury Pine Retreats', 'Khyber Gulmarg Transfers']
+  },
+  {
+    id: 'bolero',
+    name: 'Mahindra Bolero',
+    category: 'large-suv',
+    categoryLabel: 'Large SUVs',
+    seats: 7,
+    luggage: '4 Large Bags (Roof Carrier Ready)',
+    fuelType: 'mHawk75 Diesel',
+    transmission: 'Manual',
+    ac: true,
+    terrainRating: 'Toughest Mountain Roads, Rocky Passes & Remote Valleys',
+    groundClearance: '180 mm',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Kashmir’s most rugged, time-tested mountain workhorse built for rugged remote valleys',
+    idealFor: 'Trekkers, photography expeditions, and budget family groups heading to remote border valleys',
+    features: ['All-Metal Rugged Body', 'High Torque Low-End Pull', 'Heavy Duty Rear Suspension', 'Available Full-Size Roof Rack'],
+    recommendedRoutes: ['Gurez Valley & Dawar Border Trails', 'Bangus Valley Remote Circuit', 'Sinthan Top & Kishtwar Route']
+  },
+  {
+    id: 'carens',
+    name: 'Kia Carens',
+    category: 'large-suv',
+    categoryLabel: 'Large SUVs',
+    seats: 7,
+    luggage: '4 Large Bags',
+    fuelType: 'Diesel / Turbo Petrol',
+    transmission: 'Manual / Automatic',
+    ac: true,
+    terrainRating: 'Comfortable Mountain Touring & Airport Shuttles',
+    groundClearance: '195 mm',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
+    tagline: 'Recreational 3-row vehicle with one-touch electric tumble seats and aircraft-style tray tables',
+    idealFor: 'Families with kids and luggage desiring modern comforts, charging ports at every row, and easy access',
+    features: ['One-Touch Electric Tumble Seat', 'Ventilated Front Seats', 'Rear Seatback Folding Tables', '6 Airbags Standard'],
+    recommendedRoutes: ['Srinagar Family Circuit', 'Pahalgam River Rafting Base', 'Sonamarg Thajiwas Glacier Shuttle']
+  }
+];
