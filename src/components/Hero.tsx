@@ -1,5 +1,6 @@
 import { ArrowRight, Compass, ShieldCheck, Car } from 'lucide-react';
 import HeroSearch from './HeroSearch';
+import { IMAGES, handleImageError } from '../assets/images';
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -19,10 +20,11 @@ export default function Hero({
       {/* Background Photography with High Contrast Scrim */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/hero_kashmir_landscape_1792947070191.jpg"
+          src={IMAGES.heroKashmirLandscape}
           alt="Breathtaking Kashmir mountain landscape and serene alpine valley"
           className="w-full h-full object-cover object-center scale-100 animate-fadeIn"
           loading="eager"
+          onError={(e) => handleImageError(e)}
         />
         {/* Deep contrast scrim ensuring WCAG AA readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#173D35]/85 via-black/55 to-[#173D35]/95" />

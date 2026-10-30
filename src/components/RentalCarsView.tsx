@@ -6,6 +6,7 @@ import { RentalVehicle, VehicleCategory } from '../types';
 import { VehicleCard } from './VehicleCard';
 import { VehicleDetailModal } from './VehicleDetailModal';
 import { VehicleInquiryDrawer } from './VehicleInquiryDrawer';
+import { IMAGES, handleImageError } from '../assets/images';
 
 interface RentalCarsViewProps {
   onBackToHome: () => void;
@@ -117,9 +118,10 @@ export const RentalCarsView: React.FC<RentalCarsViewProps> = ({ onBackToHome }) 
         {/* Mountain Highway Background */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/src/assets/images/hero_kashmir_landscape_1792947070191.jpg"
+            src={IMAGES.heroKashmirLandscape}
             alt="Scenic high-altitude Kashmir highway leading through snow-capped mountains"
             className="w-full h-full object-cover object-center opacity-40 scale-105"
+            onError={(e) => handleImageError(e)}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#173D35] via-[#173D35]/85 to-[#173D35]/90" />
         </div>

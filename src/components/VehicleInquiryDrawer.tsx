@@ -3,6 +3,7 @@ import { X, Send, Phone, MessageCircle, CheckCircle2, Calendar, MapPin, User, Ca
 import { RentalVehicle, VehicleInquiry } from '../types';
 import { StorageService } from '../services/storage';
 import { BRAND, getWhatsAppLink } from '../data/brand';
+import { handleImageError } from '../assets/images';
 
 interface VehicleInquiryDrawerProps {
   isOpen: boolean;
@@ -249,6 +250,7 @@ Please confirm availability and share the best customized quote.`;
                   src={vehicle.image}
                   alt={vehicle.name}
                   className="w-16 h-12 object-cover rounded-lg border border-[#E5E7EB]"
+                  onError={(e) => handleImageError(e)}
                 />
                 <div className="flex-1 min-w-0">
                   <h4 className="text-xs font-bold text-[#173D35] truncate">{vehicle.name}</h4>

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Users, Briefcase, Snowflake, Gauge, Shield, ArrowRight, Info, CheckCircle2 } from 'lucide-react';
 import { RentalVehicle } from '../types';
+import { handleImageError } from '../assets/images';
 
 interface VehicleCardProps {
   vehicle: RentalVehicle;
@@ -73,6 +74,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           alt={vehicle.name}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          onError={(e) => handleImageError(e)}
         />
 
         {/* Gradient Scrim for Contrast */}

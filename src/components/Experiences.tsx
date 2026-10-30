@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { EXPERIENCES } from '../data/experiences';
+import { handleImageError } from '../assets/images';
 
 interface ExperiencesProps {
   onPlanExperience: (experienceTitle: string) => void;
@@ -37,6 +38,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({ onPlanExperience }) =>
                   alt={exp.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
+                  onError={(e) => handleImageError(e)}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-4 text-xs font-medium text-white/90">

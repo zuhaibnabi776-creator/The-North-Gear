@@ -1,3 +1,5 @@
+import { IMAGES } from '../assets/images';
+
 export interface TourPackage {
   id: string;
   name: string;
@@ -25,7 +27,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinations: ['Srinagar', 'Gulmarg', 'Pahalgam'],
     pricingType: 'Custom Quote on Request',
     priceNote: 'Personalized private cab, verified stays & custom itinerary',
-    image: '/src/assets/images/dest_dal_lake_1792947072214.jpg',
+    image: IMAGES.destDalLake,
     description:
       'Experience the signature highlights of Kashmir with luxurious houseboat accommodations, romantic Dal Lake Shikara ride, alpine gondola views, and Lidder river pine walks.',
     inclusions: [
@@ -55,7 +57,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinations: ['Srinagar', 'Gulmarg', 'Pahalgam', 'Sonamarg'],
     pricingType: 'Custom Quote on Request',
     priceNote: 'Tailored for luxury resorts, private SUV & gourmet dining',
-    image: '/src/assets/images/dest_gulmarg_snow_1792947072557.jpg',
+    image: IMAGES.destGulmargSnow,
     description:
       'Elevated comfort and exclusive services covering the golden quad of Kashmir: Srinagar, the Apharwat peaks of Gulmarg, Lidder pine valley, and the glaciers of Sonamarg.',
     inclusions: [
@@ -86,7 +88,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinations: ['Srinagar', 'Doodhpathri', 'Gulmarg', 'Pahalgam'],
     pricingType: 'Custom Quote on Request',
     priceNote: 'Customized for family size, child amenities & spacious vehicle',
-    image: '/src/assets/images/dest_doodhpathri_meadow_1792947130327.jpg',
+    image: IMAGES.destDoodhpathriMeadow,
     description:
       'Create lasting memories with family-friendly accommodations, relaxed travel pacing, gentle meadow strolls, safe streamside picnics, and activities designed for all age groups.',
     inclusions: [
@@ -116,7 +118,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinations: ['Srinagar', 'Gulmarg', 'Pahalgam'],
     pricingType: 'Custom Quote on Request',
     priceNote: 'Private couple celebrations, candlelight dinner & scenic stays',
-    image: '/src/assets/images/dest_pahalgam_valley_1792947073074.jpg',
+    image: IMAGES.destPahalgamValley,
     description:
       'Intimate moments in paradise with luxury candlelit dinners, lakefront views, flower-decorated rooms, private scenic photo stopovers, and seamless mountain journeys.',
     inclusions: [

@@ -11,6 +11,7 @@ import {
   Coffee,
   CheckCircle2
 } from 'lucide-react';
+import { IMAGES, handleImageError } from '../assets/images';
 
 interface DayPlan {
   day: number;
@@ -38,7 +39,7 @@ const ITINERARY_DAYS: DayPlan[] = [
     afternoon: 'Check-in to your hand-carved cedarwood luxury houseboat. Enjoy freshly brewed saffron Kahwa tea on the front sun-deck.',
     evening: 'A serene 1-hour Shikara ride across the tranquil waters of Dal Lake during sunset, passing floating vegetable gardens and lotus ponds.',
     localTip: 'Ask your Shikara captain to row toward Char Chinar as dusk sets in; the sunset reflections against the Zabarwan range are unmatched.',
-    image: '/src/assets/images/dest_dal_lake_1792947072214.jpg'
+    image: IMAGES.destDalLake
   },
   {
     day: 2,
@@ -51,7 +52,7 @@ const ITINERARY_DAYS: DayPlan[] = [
     afternoon: 'Ascend Shankaracharya Hill for panoramic 360-degree views over Srinagar valley, followed by authentic Kashmiri Harissa/Wazwan culinary lunch.',
     evening: 'Guided walking trail through Srinagar’s historical downtown: wooden architecture, copper-engraving workshops, and local saffron spice bazaars.',
     localTip: 'Stop by the local bakeries (Kandur) in the Old City for fresh Girda bread and salt tea (Noon Chai).',
-    image: '/src/assets/images/dest_mughal_gardens_1792947130149.jpg'
+    image: IMAGES.destMughalGardens
   },
   {
     day: 3,
@@ -64,7 +65,7 @@ const ITINERARY_DAYS: DayPlan[] = [
     afternoon: 'Board the Gulmarg Gondola — one of the highest cable cars in the world — ascending to Phase 1 (Kongdoori) and Phase 2 (Apharwat Peak at 4,200m).',
     evening: 'Gentle walk around the historic St. Mary’s Church and the historic golf meadow. Relax beside a roaring fireplace at an alpine hotel.',
     localTip: 'Phase 2 Gondola tickets sell out rapidly during peak seasons; North Gear coordinates pre-booking so you never queue in lines.',
-    image: '/src/assets/images/dest_gulmarg_snow_1792947072557.jpg'
+    image: IMAGES.destGulmargSnow
   },
   {
     day: 4,
@@ -77,7 +78,7 @@ const ITINERARY_DAYS: DayPlan[] = [
     afternoon: 'Arrive at the verdant Lidder Valley. Take a picturesque horseback or walking trail up to Baisaran meadow, encircled by dense deodar forests.',
     evening: 'Stroll along the rushing white-water currents of the Lidder River. Enjoy fresh Himalayan river trout prepared at a local riverfront café.',
     localTip: 'Pack a light fleece jacket for the evening Lidder river breeze, which stays brisk and refreshing even in mid-summer.',
-    image: '/src/assets/images/dest_pahalgam_valley_1792947073074.jpg'
+    image: IMAGES.destPahalgamValley
   },
   {
     day: 5,
@@ -90,7 +91,7 @@ const ITINERARY_DAYS: DayPlan[] = [
     afternoon: 'Leisurely return drive towards Srinagar, with an optional stop at Sangam to observe artisanal Kashmir willow cricket bat craftsmanship.',
     evening: 'Direct drop-off at Srinagar International Airport with assisted baggage coordination and unforgettable Himalayan memories.',
     localTip: 'Ensure arrival at Srinagar Airport at least 2.5 hours prior to your flight due to mountain security clearance protocols.',
-    image: '/src/assets/images/about_kashmir_pines_1792947070578.jpg'
+    image: IMAGES.aboutKashmirPines
   }
 ];
 
@@ -158,6 +159,7 @@ export default function TripTimeline({ onPlanTrip }: TripTimelineProps) {
               src={currentPlan.image}
               alt={currentPlan.title}
               className="absolute inset-0 w-full h-full object-cover opacity-85 hover:scale-105 transition-transform duration-700"
+              onError={(e) => handleImageError(e)}
             />
             {/* Contrast Scrim */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#173D35] via-[#173D35]/50 to-black/30" />

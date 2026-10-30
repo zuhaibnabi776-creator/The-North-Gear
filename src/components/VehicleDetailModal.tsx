@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { X, Users, Briefcase, Snowflake, Gauge, Shield, MapPin, CheckCircle, Phone, MessageCircle } from 'lucide-react';
 import { RentalVehicle } from '../types';
 import { BRAND, getWhatsAppLink } from '../data/brand';
+import { handleImageError } from '../assets/images';
 
 interface VehicleDetailModalProps {
   vehicle: RentalVehicle | null;
@@ -61,6 +62,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             src={vehicle.image}
             alt={vehicle.name}
             className="w-full h-full object-cover object-center"
+            onError={(e) => handleImageError(e)}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 

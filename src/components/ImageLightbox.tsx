@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { GalleryItem } from '../types';
+import { handleImageError } from '../assets/images';
 
 interface ImageLightboxProps {
   items: GalleryItem[];
@@ -72,6 +73,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
           src={currentItem.image}
           alt={currentItem.title}
           className="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-2xl"
+          onError={(e) => handleImageError(e)}
         />
 
         {/* Caption */}

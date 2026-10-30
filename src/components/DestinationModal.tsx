@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, MapPin, Compass, Clock, Calendar, ArrowRight } from 'lucide-react';
 import { Destination } from '../types';
+import { handleImageError } from '../assets/images';
 
 interface DestinationModalProps {
   destination: Destination | null;
@@ -55,11 +56,12 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
         </button>
 
         {/* Modal Image Header */}
-        <div className="relative h-64 sm:h-80 w-full overflow-hidden">
+        <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-gray-100">
           <img
             src={destination.image}
             alt={destination.name}
             className="w-full h-full object-cover"
+            onError={(e) => handleImageError(e)}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 text-white">

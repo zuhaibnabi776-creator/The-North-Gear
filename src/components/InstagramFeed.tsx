@@ -1,23 +1,24 @@
 import React from 'react';
 import { Instagram, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../data/brand';
+import { IMAGES, handleImageError } from '../assets/images';
 
 export const InstagramFeed: React.FC = () => {
   const instaImages = [
     {
-      src: '/src/assets/images/dest_dal_lake_1792947072214.jpg',
+      src: IMAGES.destDalLake,
       label: 'Dal Lake Shikara Morning'
     },
     {
-      src: '/src/assets/images/dest_gulmarg_snow_1792947072557.jpg',
+      src: IMAGES.destGulmargSnow,
       label: 'Apharwat Peak Snow Trails'
     },
     {
-      src: '/src/assets/images/dest_pahalgam_valley_1792947073074.jpg',
+      src: IMAGES.destPahalgamValley,
       label: 'Lidder River Pine Valley'
     },
     {
-      src: '/src/assets/images/dest_gurez_valley_1792947130369.jpg',
+      src: IMAGES.destGurezValley,
       label: 'Gurez Valley & Kishanganga'
     }
   ];
@@ -65,6 +66,7 @@ export const InstagramFeed: React.FC = () => {
                 alt={item.label}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                 loading="lazy"
+                onError={(e) => handleImageError(e)}
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center p-3 text-white text-center">
                 <Instagram className="w-6 h-6 mb-1.5" />

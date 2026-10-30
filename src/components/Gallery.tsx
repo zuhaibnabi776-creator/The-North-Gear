@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Maximize2, MapPin } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { ImageLightbox } from './ImageLightbox';
+import { handleImageError } from '../assets/images';
 
 export const Gallery: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -68,6 +69,7 @@ export const Gallery: React.FC = () => {
                 alt={item.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                 loading="lazy"
+                onError={(e) => handleImageError(e)}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white" />
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Mountain, ShieldCheck, HeartHandshake } from 'lucide-react';
+import { IMAGES, handleImageError } from '../assets/images';
 
 interface AboutProps {
   onPlanTrip: () => void;
@@ -12,12 +13,13 @@ export const About: React.FC<AboutProps> = ({ onPlanTrip }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Landscape Photography */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3] group border border-[#E5E7EB]">
+            <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3] group border border-[#E5E7EB] bg-[#E5E7EB]">
               <img
-                src="/src/assets/images/about_kashmir_pines_1792947070578.jpg"
+                src={IMAGES.aboutKashmirPines}
                 alt="Peaceful alpine meadow in Kashmir with pine forests and towering peaks"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
+                onError={(e) => handleImageError(e)}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
